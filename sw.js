@@ -1,0 +1,45 @@
+const CACHE = "space-venture-v8";
+const BASE = new URL("./", self.location.href);
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
+  "./art/sky.jpg",
+  "./art/rocket.png",
+  "./art/saucer.png",
+  "./art/satellite.png",
+  "./art/meteor.png",
+  "./art/storm.png",
+  "./art/launch.png",
+  "./art/jupiter.png",
+  "./art/ringed.png",
+  "./art/moon.png",
+  "./art/mars.png",
+  "./art/sun.png",
+  "./art/star.png",
+  "./art/earth.png",
+].map((path) => new URL(path, BASE).href);
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    caches.match(event.request).then((hit) => hit || fetch(event.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(new URL("./", BASE).href)))
+  );
+});

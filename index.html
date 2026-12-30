@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2c2460" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Space-Venture" />
+    <meta name="description" content="A playable 3D Space-Venture board game for phones, tablets, and desktop." />
+    <meta property="og:title" content="Space-Venture" />
+    <meta property="og:image" content="./og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" href="./icon-192.png" />
+    <title>Space-Venture</title>
+    <script type="module" crossorigin src="/space-venture/assets/index-Y4B4ymhI.js"></script>
+    <link rel="stylesheet" crossorigin href="/space-venture/assets/index-DZcx4LJe.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="title-screen">
+      <div class="panel title-card">
+        <h1 class="brand">SPACE-VENTURE</h1>
+        <p class="subtitle">A 100-space race to the inhabited star</p>
+        <div class="mode-grid">
+          <button class="primary" data-start="cpu">1 player vs computer</button>
+          <button data-start="2">2 players</button>
+          <button data-start="3">3 players</button>
+          <button data-start="4">4 players</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar hidden" id="topbar">
+      <div id="turn-label" class="panel hud-chip">Ready</div>
+      <button id="mute-btn" class="panel hud-chip" type="button">Sound on</button>
+    </div>
+
+    <div id="hud" class="hidden">
+      <p id="status-line" class="panel">Roll the die and follow the path</p>
+      <div class="controls">
+        <button id="overview-btn" type="button">Board</button>
+        <button id="roll-btn" class="primary" type="button">Roll</button>
+      </div>
+    </div>
+
+    <div id="caption" class="panel hidden">
+      <p id="caption-text"></p>
+    </div>
+
+    <div id="win-screen" class="hidden">
+      <div class="panel win-card">
+        <h2>INHABITED STAR</h2>
+        <p id="win-text">You win!</p>
+        <button id="again-btn" class="primary" type="button">Play again</button>
+      </div>
+    </div>
+
+  </body>
+</html>
